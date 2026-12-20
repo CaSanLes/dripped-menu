@@ -171,6 +171,7 @@
 </div>
 
 <script>
+  (function () {
     // Ask the browser to keep the screen on (ignored where unsupported).
     function keepAwake() {
       try {
@@ -180,6 +181,19 @@
     keepAwake();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") { keepAwake(); }
+    });
+
+    // Fullscreen needs a user gesture: pressing OK on the remote (click or Enter) hides the browser bar.
+    function goFullscreen() {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+        try { var p = req.call(el); if (p && p.catch) { p.catch(function () {}); } } catch (e) { /* not allowed */ }
+      }
+    }
+    document.addEventListener("click", goFullscreen);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.keyCode === 13 || ev.keyCode === 23) { goFullscreen(); }
     });
 
     // Reload every 30 minutes so price changes reach the TV; skip while offline.
