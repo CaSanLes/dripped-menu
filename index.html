@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dripped Tacos Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0612;
+    --panel: #140a22;
+    --purple: #a95af5;
+    --purple-soft: rgba(169, 90, 245, 0.35);
+    --text: #ffffff;
+    --muted: #d9cdea;
+    --star: #f5c84c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+    cursor: none;
+  }
+  /* Fixed 1920x1080 canvas, scaled to fit any TV viewport (see script). */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform-origin: center center;
+    padding: 40px 72px 44px;
+    display: flex; flex-direction: column;
+    color: var(--text);
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(169, 90, 245, 0.28), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 100% 100%, rgba(169, 90, 245, 0.16), transparent 70%),
+      var(--bg);
+  }
+  header { display: flex; justify-content: center; margin-bottom: 18px; }
+  header img { height: 190px; width: auto; }
+  .columns {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 56px;
+    min-height: 0;
+  }
+  section {
+    border: 3px solid var(--purple);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(20, 10, 34, 0.92), rgba(11, 6, 18, 0.92));
+    box-shadow: 0 0 36px var(--purple-soft), inset 0 0 24px rgba(169, 90, 245, 0.10);
+    padding: 26px 40px 22px;
+    display: flex; flex-direction: column;
+  }
+  h2 {
+    font-family: "Archivo Black", Impact, sans-serif;
+    font-size: 54px; letter-spacing: 3px;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  ul { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .sides ul { justify-content: flex-start; gap: 34px; }
+  li { display: grid; grid-template-columns: 1fr auto; column-gap: 28px; align-items: start; }
+  .name {
+    font-family: "Archivo Black", Impact, sans-serif;
+    font-size: 33px; letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .star { color: var(--star); font-size: 30px; margin-left: 8px; vertical-align: 3px; }
+  .price {
+    font-family: "Archivo Black", Impact, sans-serif;
+    font-size: 38px;
+    color: var(--text);
+    text-shadow: 0 0 14px var(--purple-soft);
+    white-space: nowrap;
+  }
+  .desc {
+    grid-column: 1 / -1;
+    font-size: 21px; font-weight: 500;
+    color: var(--muted);
+    line-height: 1.32;
+    margin-top: 4px;
+    max-width: 92%;
+  }
+  .legend {
+    margin-top: auto;
+    font-family: "Archivo Black", Impact, sans-serif;
+    font-size: 24px; letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .legend .star { font-size: 26px; margin: 0 8px 0 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <img src="logo.svg" alt="Dripped Tacos">
+  </header>
+
+  <div class="columns">
+    <section class="mains">
+      <h2>Main Meals</h2>
+      <ul>
+        <li>
+          <span class="name">Quesabirria Taco<span class="star">★</span></span>
+          <span class="price">$16.99</span>
+          <span class="desc">(5) corn tortillas filled with birria beef, cheese, chopped onions, &amp; cilantro with a side of pickled onions, a lime wedge, red &amp; green salsa, and consome soup</span>
+        </li>
+        <li>
+          <span class="name">Smoked Chicken Tacos</span>
+          <span class="price">$16.99</span>
+          <span class="desc">(5) corn tortillas filled with smoked chicken, cheese, onions, &amp; cilantro with a side of pickled onion, a lime wedge, cilantro lime sauce, chipotle aioli, and consome</span>
+        </li>
+        <li>
+          <span class="name">Shrimp Taco</span>
+          <span class="price">$16.99</span>
+          <span class="desc">(5) corn tortillas filled with shrimp, cheese, chopped onions, &amp; cilantro with a side of pickled onions, a lime wedge, red &amp; green salsa, and consome soup</span>
+        </li>
+        <li>
+          <span class="name">Quesadilla</span>
+          <span class="price">$14.99</span>
+          <span class="desc">12" flour quesadilla filled with a choice of birria beef, smoked chicken OR shrimp, cheese, chopped onions, &amp; cilantro with a side of cilantro lime sauce and chipotle aioli</span>
+        </li>
+        <li>
+          <span class="name">Dripped Fries<span class="star">★</span></span>
+          <span class="price">$14.99</span>
+          <span class="desc">fries topped with birria beef, smoked chicken OR shrimp, cilantro, chopped onions, cheese, cilantro lime sauce, chipotle aioli, and BBQ sauce</span>
+        </li>
+        <li>
+          <span class="name">Birria Ramen<span class="star">★</span></span>
+          <span class="price">$11.99</span>
+          <span class="desc">ramen noodles with birria beef, spicy consome soup, chopped onions, cilantro, and pickled onion</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sides">
+      <h2>Sides</h2>
+      <ul>
+        <li>
+          <span class="name">Elote</span>
+          <span class="price">$4.99</span>
+          <span class="desc">Corn, Cojita Cheese, Mayo, Sour Cream, Tajin &amp; Valentina</span>
+        </li>
+        <li>
+          <span class="name">Dripped Nachos</span>
+          <span class="price">$8.99</span>
+          <span class="desc">Nacho Chips with Choice of Birria Meat or Smoked Chicken, White Queso, Pico de Gallo, Guacamole &amp; Sour Cream</span>
+        </li>
+        <li>
+          <span class="name">Churro Sundae</span>
+          <span class="price">$6.99</span>
+        </li>
+        <li>
+          <span class="name">Cup of Consome</span>
+          <span class="price">$1.99</span>
+        </li>
+      </ul>
+      <p class="legend"><span class="star">★</span>Best Sellers</p>
+    </section>
+  </div>
+</div>
+
+<script>
+  // Scale the fixed 1920x1080 canvas to the TV viewport, letterboxing if needed.
+  (function () {
+    var stage = document.getElementById("stage");
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+    }
+    window.addEventListener("resize", fit);
+    fit();
+
+    // Ask the browser to keep the screen on (ignored where unsupported).
+    function keepAwake() {
+      try {
+        if ("wakeLock" in navigator) { navigator.wakeLock.request("screen").catch(function () {}); }
+      } catch (e) { /* not supported */ }
+    }
+    keepAwake();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") { keepAwake(); }
+    });
+
+    // Reload every 30 minutes so price changes reach the TV; skip while offline.
+    setInterval(function () {
+      if (navigator.onLine) { window.location.reload(); }
+    }, 30 * 60 * 1000);
+  })();
+</script>
+</body>
+</html>
