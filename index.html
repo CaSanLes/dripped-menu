@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dripped Tacos Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0612;
+    --bg: #000000;
     --panel: #140a22;
     --purple: #a95af5;
     --purple-soft: rgba(169, 90, 245, 0.35);
     --text: #ffffff;
+    --px: min(calc(100vw / 1920), calc(100vh / 1080));
     --muted: #d9cdea;
     --star: #f5c84c;
   }
@@ -23,13 +24,15 @@
     background: var(--bg);
     overflow: hidden;
     cursor: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
-  /* Fixed 1920x1080 canvas, scaled to fit any TV viewport (see script). */
+  /* 1920x1080 design canvas: every size is N * --px, so it fits any viewport without JS scaling. */
   #stage {
     position: absolute; left: 50%; top: 50%;
-    width: 1920px; height: 1080px;
-    transform-origin: center center;
-    padding: 40px 72px 44px;
+    width: calc(1920 * var(--px)); height: calc(1080 * var(--px));
+    transform: translate(-50%, -50%);
+    padding: calc(40 * var(--px)) calc(72 * var(--px)) calc(44 * var(--px));
     display: flex; flex-direction: column;
     color: var(--text);
     font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -38,63 +41,63 @@
       radial-gradient(ellipse 40% 40% at 100% 100%, rgba(169, 90, 245, 0.16), transparent 70%),
       var(--bg);
   }
-  header { display: flex; justify-content: center; margin-bottom: 18px; }
-  header img { height: 190px; width: auto; }
+  header { display: flex; justify-content: center; margin-bottom: calc(18 * var(--px)); }
+  header img { height: calc(190 * var(--px)); width: auto; }
   .columns {
     flex: 1;
     display: grid;
     grid-template-columns: 1.55fr 1fr;
-    gap: 56px;
+    gap: calc(56 * var(--px));
     min-height: 0;
   }
   section {
-    border: 3px solid var(--purple);
-    border-radius: 22px;
+    border: calc(3 * var(--px)) solid var(--purple);
+    border-radius: calc(22 * var(--px));
     background: linear-gradient(180deg, rgba(20, 10, 34, 0.92), rgba(11, 6, 18, 0.92));
-    box-shadow: 0 0 36px var(--purple-soft), inset 0 0 24px rgba(169, 90, 245, 0.10);
-    padding: 26px 40px 22px;
+    box-shadow: 0 0 calc(36 * var(--px)) var(--purple-soft), inset 0 0 calc(24 * var(--px)) rgba(169, 90, 245, 0.10);
+    padding: calc(26 * var(--px)) calc(40 * var(--px)) calc(22 * var(--px));
     display: flex; flex-direction: column;
   }
   h2 {
     font-family: "Archivo Black", Impact, sans-serif;
-    font-size: 54px; letter-spacing: 3px;
+    font-size: calc(54 * var(--px)); letter-spacing: calc(3 * var(--px));
     color: var(--purple);
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: calc(10 * var(--px));
   }
   ul { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .sides ul { justify-content: flex-start; gap: 34px; }
-  li { display: grid; grid-template-columns: 1fr auto; column-gap: 28px; align-items: start; }
+  .sides ul { justify-content: flex-start; gap: calc(34 * var(--px)); }
+  li { display: grid; grid-template-columns: 1fr auto; column-gap: calc(28 * var(--px)); align-items: start; }
   .name {
     font-family: "Archivo Black", Impact, sans-serif;
-    font-size: 33px; letter-spacing: 1px;
+    font-size: calc(33 * var(--px)); letter-spacing: calc(1 * var(--px));
     text-transform: uppercase;
     line-height: 1.15;
   }
-  .star { color: var(--star); font-size: 30px; margin-left: 8px; vertical-align: 3px; }
+  .star { color: var(--star); font-size: calc(30 * var(--px)); margin-left: calc(8 * var(--px)); vertical-align: calc(3 * var(--px)); }
   .price {
     font-family: "Archivo Black", Impact, sans-serif;
-    font-size: 38px;
+    font-size: calc(38 * var(--px));
     color: var(--text);
-    text-shadow: 0 0 14px var(--purple-soft);
+    text-shadow: 0 0 calc(14 * var(--px)) var(--purple-soft);
     white-space: nowrap;
   }
   .desc {
     grid-column: 1 / -1;
-    font-size: 21px; font-weight: 500;
+    font-size: calc(21 * var(--px)); font-weight: 500;
     color: var(--muted);
     line-height: 1.32;
-    margin-top: 4px;
+    margin-top: calc(4 * var(--px));
     max-width: 92%;
   }
   .legend {
     margin-top: auto;
     font-family: "Archivo Black", Impact, sans-serif;
-    font-size: 24px; letter-spacing: 2px;
+    font-size: calc(24 * var(--px)); letter-spacing: calc(2 * var(--px));
     color: var(--muted);
     text-transform: uppercase;
   }
-  .legend .star { font-size: 26px; margin: 0 8px 0 0; }
+  .legend .star { font-size: calc(26 * var(--px)); margin: 0 calc(8 * var(--px)) 0 0; }
 </style>
 </head>
 <body>
@@ -168,16 +171,6 @@
 </div>
 
 <script>
-  // Scale the fixed 1920x1080 canvas to the TV viewport, letterboxing if needed.
-  (function () {
-    var stage = document.getElementById("stage");
-    function fit() {
-      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
-    }
-    window.addEventListener("resize", fit);
-    fit();
-
     // Ask the browser to keep the screen on (ignored where unsupported).
     function keepAwake() {
       try {
