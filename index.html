@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Dripped Tacos Menu</title>
+<title>Dripped Birria Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #000000;
@@ -41,8 +41,18 @@
       radial-gradient(ellipse 40% 40% at 100% 100%, rgba(169, 90, 245, 0.16), transparent 70%),
       var(--bg);
   }
-  header { display: flex; justify-content: center; margin-bottom: calc(18 * var(--px)); }
-  header img { height: calc(190 * var(--px)); width: auto; }
+  /* Brand lockup: gradient drop (SVG) over the wordmark set as bold text for legibility at a distance. */
+  header {
+    display: flex; flex-direction: column; align-items: center;
+    height: calc(190 * var(--px)); margin-bottom: calc(18 * var(--px));
+  }
+  header img { height: calc(116 * var(--px)); width: auto; filter: drop-shadow(0 0 calc(10 * var(--px)) var(--purple-soft)); }
+  .brand {
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif; font-weight: 800;
+    color: var(--text); text-transform: uppercase; text-align: center; line-height: 1;
+  }
+  .brand-name { font-size: calc(48 * var(--px)); letter-spacing: calc(4 * var(--px)); margin-top: calc(6 * var(--px)); }
+  .brand-sub { font-size: calc(20 * var(--px)); letter-spacing: calc(6 * var(--px)); color: #d9b8ff; margin-top: calc(2 * var(--px)); }
   .columns {
     flex: 1;
     display: grid;
@@ -103,7 +113,9 @@
 <body>
 <div id="stage">
   <header>
-    <img src="logo.svg" alt="Dripped Tacos">
+    <img src="logo-birria.svg" alt="">
+    <p class="brand brand-name">Dripped</p>
+    <p class="brand brand-sub">Birria</p>
   </header>
 
   <div class="columns">
