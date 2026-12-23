@@ -208,10 +208,32 @@
       if (ev.key === "Enter" || ev.keyCode === 13 || ev.keyCode === 23) { goFullscreen(); }
     });
 
-    // Reload every 30 minutes so price changes reach the TV; skip while offline.
-    setInterval(function () {
-      if (navigator.onLine) { window.location.reload(); }
-    }, 30 * 60 * 1000);
+    // Every 30 minutes, pull the published page and patch the menu in place. A full reload
+    // would drop fullscreen (it needs a remote press), so the page is only reloaded when the
+    // script itself changed and the TV is not in fullscreen anyway. Errors keep the last menu.
+    function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function scriptText(doc) { var s = doc.querySelector("script"); return s ? s.textContent : ""; }
+    function refresh() {
+      if (!navigator.onLine || !window.fetch || !window.DOMParser) { return; }
+      fetch(window.location.pathname + "?_=" + Date.now(), { cache: "no-store" })
+        .then(function (res) { if (!res.ok) { throw new Error("HTTP " + res.status); } return res.text(); })
+        .then(function (html) {
+          var next = new DOMParser().parseFromString(html, "text/html");
+          var nextStage = next.getElementById("stage");
+          var nextStyle = next.querySelector("style");
+          if (!nextStage || !nextStyle) { return; }
+          if (scriptText(next) !== scriptText(document)) {
+            if (!isFullscreen()) { window.location.reload(); }
+            return;
+          }
+          var style = document.querySelector("style");
+          if (style.textContent !== nextStyle.textContent) { style.textContent = nextStyle.textContent; }
+          var stage = document.getElementById("stage");
+          if (stage.innerHTML !== nextStage.innerHTML) { stage.innerHTML = nextStage.innerHTML; }
+        })
+        .catch(function () { /* offline or bad response: keep showing the current menu */ });
+    }
+    setInterval(refresh, 30 * 60 * 1000);
   })();
 </script>
 </body>
