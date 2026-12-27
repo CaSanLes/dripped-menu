@@ -100,6 +100,14 @@
     margin-top: calc(4 * var(--px));
     max-width: 92%;
   }
+  /* Toggled by menu.py. The price stays in the markup and is covered by the label. */
+  li.sold-out .name, li.sold-out .desc { opacity: 0.4; }
+  li.sold-out .price { font-size: 0; text-shadow: none; }
+  li.sold-out .price::after {
+    content: "Sold Out";
+    font-size: calc(28 * var(--px)); line-height: 1.2; letter-spacing: calc(1 * var(--px));
+    color: #ff5a5a; text-transform: uppercase;
+  }
   .legend {
     margin-top: auto;
     font-family: "Archivo Black", Impact, sans-serif;
@@ -122,32 +130,32 @@
     <section class="mains">
       <h2>Main Meals</h2>
       <ul>
-        <li>
+        <li data-item="quesabirria-taco">
           <span class="name">Quesabirria Taco<span class="star">★</span></span>
           <span class="price">$16.99</span>
           <span class="desc">(5) corn tortillas filled with birria beef, cheese, chopped onions, &amp; cilantro with a side of pickled onions, a lime wedge, red &amp; green salsa, and consome soup</span>
         </li>
-        <li>
+        <li data-item="smoked-chicken-tacos">
           <span class="name">Smoked Chicken Tacos</span>
           <span class="price">$16.99</span>
           <span class="desc">(5) corn tortillas filled with smoked chicken, cheese, onions, &amp; cilantro with a side of pickled onion, a lime wedge, cilantro lime sauce, chipotle aioli, and consome</span>
         </li>
-        <li>
+        <li data-item="shrimp-taco">
           <span class="name">Shrimp Taco</span>
           <span class="price">$16.99</span>
           <span class="desc">(5) corn tortillas filled with shrimp, cheese, chopped onions, &amp; cilantro with a side of pickled onions, a lime wedge, red &amp; green salsa, and consome soup</span>
         </li>
-        <li>
+        <li data-item="quesadilla">
           <span class="name">Quesadilla</span>
           <span class="price">$14.99</span>
           <span class="desc">12" flour quesadilla filled with a choice of birria beef, smoked chicken OR shrimp, cheese, chopped onions, &amp; cilantro with a side of cilantro lime sauce and chipotle aioli</span>
         </li>
-        <li>
+        <li data-item="dripped-fries">
           <span class="name">Dripped Fries<span class="star">★</span></span>
           <span class="price">$14.99</span>
           <span class="desc">fries topped with birria beef, smoked chicken OR shrimp, cilantro, chopped onions, cheese, cilantro lime sauce, chipotle aioli, and BBQ sauce</span>
         </li>
-        <li>
+        <li data-item="birria-ramen">
           <span class="name">Birria Ramen<span class="star">★</span></span>
           <span class="price">$11.99</span>
           <span class="desc">ramen noodles with birria beef, spicy consome soup, chopped onions, cilantro, and pickled onion</span>
@@ -158,21 +166,21 @@
     <section class="sides">
       <h2>Sides</h2>
       <ul>
-        <li>
+        <li data-item="elote">
           <span class="name">Elote</span>
           <span class="price">$4.99</span>
           <span class="desc">Corn, Cojita Cheese, Mayo, Sour Cream, Tajin &amp; Valentina</span>
         </li>
-        <li>
+        <li data-item="dripped-nachos">
           <span class="name">Dripped Nachos</span>
           <span class="price">$8.99</span>
           <span class="desc">Nacho Chips with Choice of Birria Meat or Smoked Chicken, White Queso, Pico de Gallo, Guacamole &amp; Sour Cream</span>
         </li>
-        <li>
+        <li data-item="churro-sundae">
           <span class="name">Churro Sundae</span>
           <span class="price">$6.99</span>
         </li>
-        <li>
+        <li data-item="cup-of-consome">
           <span class="name">Cup of Consome</span>
           <span class="price">$1.99</span>
         </li>
